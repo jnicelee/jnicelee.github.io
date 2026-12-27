@@ -77,7 +77,26 @@ footer a:hover{text-decoration:underline;text-underline-offset:5px}
 /* Slide-in cards */
 .scrim{position:absolute;inset:0;z-index:1;width:100%;border:0;padding:0;background:rgba(48,46,56,.8);animation:grey .25s ease-out;transition:opacity .24s,background 1.4s}
 .panel{position:absolute;z-index:2;top:84px;right:0;bottom:0;width:min(560px,100%);padding:4px clamp(12px,3vw,40px) 28px;overflow-x:hidden;overflow-y:auto;outline:none;pointer-events:none;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;display:flex;flex-direction:column;gap:14px;transition:transform .24s ease-in}
-.panel.wide{width:min(830px,100%)}
+.panel.wide{width:min(830px,100%)}.panel.work{width:min(760px,100%)}
+/* work */
+.seework{align-self:flex-start;margin:-8px 0 0;min-height:44px;padding:0;border:0;background:transparent;color:#FFC97A;font-size:15px;text-shadow:0 0 14px rgba(14,12,24,.75)}
+.arrow{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.seework:hover .arrow,.proj:hover .arrow{transform:translateX(5px)}
+.proj{display:block;width:100%;text-align:left;color:#FFF;font-size:inherit;transition:border-color .35s}.proj:hover{border-color:rgba(255,255,255,.6)}
+.ptitle{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.ptitle b{font:700 26px/1.25 'Shippori Mincho',serif}.ptitle span{font-size:14px;color:rgba(255,255,255,.78)}
+.pdesc{display:block;margin-top:6px;font-size:15px;line-height:1.55}.pmore{display:block;margin-top:10px;font-size:14px;color:#FFC97A}
+.plinks{margin-top:4px;display:flex;flex-wrap:wrap;gap:0 22px;font-size:14px}
+.work a{color:#FFC97A;text-decoration-thickness:1px;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+.list,.study{display:flex;flex-direction:column;gap:13px}.list>*,.study>*{flex-shrink:0;animation:slide .42s cubic-bezier(.2,.8,.2,1) backwards}
+.list>:nth-child(3),.study>:nth-child(3){animation-delay:.09s}.list>:nth-child(4),.study>:nth-child(4){animation-delay:.18s}
+.back{align-self:flex-start;pointer-events:auto;min-height:44px;padding:0;border:0;background:transparent;color:rgba(255,255,255,.78);font-size:14px}
+.meta2{margin-top:4px;font-size:14.5px;color:rgba(255,255,255,.78)}
+.viewer{padding:0}.viewer img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#FFF}
+.vbar{display:flex;align-items:center;gap:4px;padding:4px 12px 4px 4px;border-top:1px solid rgba(255,255,255,.16);font-size:14px}
+.vbar button{width:44px;height:44px;padding:0;border:0;background:transparent;display:grid;place-items:center}.vbar button:disabled{opacity:.3;cursor:default}
+.vbar output{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}.vbar .grow{flex:1}.vbar .cap{color:rgba(255,255,255,.78)}
+.secs{padding:6px 25px}.sec{display:flex;flex-wrap:wrap;gap:4px 22px;padding:15px 0}.sec+.sec,.secs>.plinks{border-top:1px solid rgba(255,255,255,.16)}.secs>.plinks{margin:0;padding:4px 0 10px}
+.sec h3{flex:0 0 120px;font-size:14px;font-weight:400;color:rgba(255,255,255,.78);padding-top:3px}.sec>div{flex:1 1 300px;min-width:0;font-size:15.5px;line-height:1.6}
+.sec ul{margin:0;padding:0 0 0 18px;display:grid;gap:8px}.tools{list-style:none;padding:0!important}.tools li{display:flex;flex-wrap:wrap;gap:0 12px}.tools b{flex:0 0 108px}.tools span{flex:1 1 200px;min-width:0;color:rgba(255,255,255,.78)}
 .closing .panel{transform:translateX(100%)}.closing .scrim{opacity:0}
 .panel>*,.two>*{flex-shrink:0;animation:slide .42s cubic-bezier(.2,.8,.2,1) backwards}
 .panel>.two{animation:none}
@@ -147,6 +166,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:5px}
 
 <header>
 <nav aria-label="Main">
+<button type="button" class="tab" data-open="work" aria-expanded="false">work</button>
 <button type="button" class="tab" data-open="lately" aria-expanded="false">lately</button>
 <button type="button" class="tab" data-open="into" aria-expanded="false">into</button>
 <button type="button" class="tab" data-open="words" aria-expanded="false">words</button>
@@ -160,6 +180,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:5px}
 <p class="caption" id="caption">The version on my mail.</p>
 <div class="pills" id="pills"></div>
 <p class="blurb">New Yorker, temporarily in Boston. I'm a pre-law computer science and linguistics student at Boston University, which is a long way of saying I like logic, words, and a good argument. I'm most interested in where technology, language, and public policy meet. Graduating May 2028.</p>
+<button type="button" class="seework" id="seework">See what I've built <span class="arrow">→</span></button>
 </section>
 <footer><div>
 <nav aria-label="Contact">
@@ -180,6 +201,54 @@ footer a:hover{text-decoration:underline;text-underline-offset:5px}
 </main>
 
 <button type="button" class="scrim" id="scrim" tabindex="-1" aria-label="Close" hidden></button>
+
+<section class="panel work" id="work" tabindex="-1" aria-label="work" hidden>
+<div class="list" id="worklist">
+<h2 class="serif">Things I've built</h2>
+<button type="button" class="card proj" data-study="pp"><span class="ptitle"><b>PermitPike</b><span>2026</span></span><span class="pdesc">AI that reviews Boston electrical permits and cites the code behind every check. Won Best Use of Mastra at BostonHacks.</span><span class="pmore">Read the case study <span class="arrow">→</span></span></button>
+<div class="card"><p class="ptitle"><b>AI Policy Case Database</b><span>2026</span></p><p class="pdesc">100+ AI cases, laws, enforcement actions, and compliance issues, turned into searchable data for policy research. Built with Python, SQLite, and Streamlit.</p><p class="plinks"><a href="https://ai-policy-case-database-5h8kxnugrptprukd65hgrd.streamlit.app/" target="_blank" rel="noopener">Open the database</a><a href="https://github.com/jnicelee/ai-policy-case-database" target="_blank" rel="noopener">Code</a></p></div>
+<button type="button" class="card proj" data-study="buds"><span class="ptitle"><b>BU Debate Society Website</b><span>2026</span></span><span class="pdesc">The first official site for a 100+ member club: a public site that makes joining easy, and a private hub where members, the board, and admins each get the right tools.</span><span class="pmore">Read the case study <span class="arrow">→</span></span></button>
+</div>
+<article class="study" id="study-pp" hidden>
+<button type="button" class="back">← All work</button>
+<div><h2 class="serif">PermitPike</h2><p class="meta2">Best Use of Mastra, BostonHacks 2026 · Team of four · Built in under a day</p></div>
+<div class="card viewer" data-viewer="pp">
+<img alt="" width="1440" height="810">
+<div class="vbar"><button type="button" class="prev" aria-label="Previous"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 3L5 9l6 6"/></svg></button><output aria-live="polite"></output><button type="button" class="next" aria-label="Next"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3l6 6-6 6"/></svg></button><span class="grow"></span><a href="assets/permitpike/PermitPike-BostonHacks-2026.pdf" target="_blank" rel="noopener">Download the deck (PDF)</a></div>
+</div>
+<div class="card secs">
+<div class="sec"><h3>The problem</h3><div>Every heat pump, EV charger, and home battery in Boston needs an electrical permit. The city's average wait for a first review is 35 days, and every return for a fix sends the file back in line. Reviewers check each one by hand against spec sheets, code books, and zoning records.</div></div>
+<div class="sec"><h3>What we built</h3><div>A fast lane for those permits. About a minute after an electrician files, the city reviewer has a recommendation in their queue, with a code citation behind every check. A licensed official still makes every decision.</div></div>
+<div class="sec"><h3><span class="amber">My part</span></h3><div><ul>
+<li><b>Built the Mastra agent</b> that runs the electrical code checks and the load calculation, and turns them into one recommendation for the reviewer.</li>
+<li><b>Built field extraction with the Gemini API.</b> It reads an electrician's equipment spec sheets and returns each value with the evidence behind it and a confidence score, so a reviewer can see where every number came from.</li>
+<li><b>Designed the pitch deck</b> above.</li>
+</ul></div></div>
+<div class="sec"><h3>How it fits</h3><div>Gemini reads the documents, my Mastra agent checks them against cited code, parcel, and zoning data, and a risk model we trained on 477,776 Boston permits flags the files most likely to stall. In testing, its top-scored 10% went unclosed 1.86 times as often as average.</div></div>
+<div class="sec"><h3>Built with</h3><div><ul class="tools"><li><b>Gemini API</b><span>Reads equipment spec sheets and pulls out each value, with its evidence and a confidence score</span></li><li><b>Mastra</b><span>Runs the agent that does the electrical code checks and the load calculation</span></li><li><b>MCP</b><span>Our compliance server, which retrieves official code excerpts and parcel and zoning data</span></li><li><b>LightGBM</b><span>The risk model, trained on 477,776 Boston permits, that flags files likely to stall</span></li><li><b>TypeScript</b><span>The app, the agent, and the code checks</span></li><li><b>Python</b><span>Preparing the permit data and training the risk model</span></li></ul></div></div>
+<p class="plinks"><a href="https://permitpike.us" target="_blank" rel="noopener">Try it at permitpike.us</a><a href="https://github.com/njsaxena/PermitPike" target="_blank" rel="noopener">Code</a></p>
+</div>
+</article>
+<article class="study" id="study-buds" hidden>
+<button type="button" class="back">← All work</button>
+<div><h2 class="serif">BU Debate Society Website</h2><p class="meta2">Designed, built, and maintained by me · Live since 2026 · Used by a 100+ member club</p></div>
+<div class="card viewer" data-viewer="buds">
+<img alt="" width="1440" height="810">
+<div class="vbar"><button type="button" class="prev" aria-label="Previous"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 3L5 9l6 6"/></svg></button><output aria-live="polite"></output><button type="button" class="next" aria-label="Next"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3l6 6-6 6"/></svg></button><span class="grow"></span><span class="cap"></span></div>
+</div>
+<div class="card secs">
+<div class="sec"><h3>The problem</h3><div>BU's debate team had no official website. Recruiting information, beginner materials, case files, and forms were scattered across shared documents, and some of it got lost every time the board changed.</div></div>
+<div class="sec"><h3>What I built</h3><div>Two sites in one. The public side makes joining easy: no tryouts, a beginner guide, a diagram of a round's six speeches you can click through, and the team's live national ranking. The private hub gives members a casebook searchable by topic, recorded rounds, team links, and forms.</div></div>
+<div class="sec"><h3><span class="amber">My part</span></h3><div><ul>
+<li><b>Designed and built the whole site,</b> from the public pages to the private hub, and I keep it running.</li>
+<li><b>Set up four levels of access:</b> visitors, members, board members, and admins. Each sees and edits only what they should, and the board updates content in the browser, without touching code.</li>
+<li><b>Automated the results page.</b> An updater pulls BU's placements from APDA's results site and drafts trophy updates in order of prestige, and an admin approves them before they go live.</li>
+</ul></div></div>
+<div class="sec"><h3>Built with</h3><div><ul class="tools"><li><b>React</b><span>The public pages and the private member hub</span></li><li><b>Vite</b><span>Builds the site and runs it while I work on it</span></li><li><b>Tailwind CSS</b><span>Styling and layout</span></li><li><b>Supabase</b><span>The database for club content, member logins, and the rules for what each role can see and edit</span></li><li><b>Vercel</b><span>Hosts the site and runs the results updater</span></li></ul></div></div>
+<p class="plinks"><a href="https://budebatesociety.com" target="_blank" rel="noopener">Visit budebatesociety.com</a></p>
+</div>
+</article>
+</section>
 
 <section class="panel" id="lately" tabindex="-1" aria-label="lately" hidden>
 <h2 class="serif">Janice<span>, conjugated</span></h2>
@@ -342,6 +411,46 @@ calm.addEventListener('change', play);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
 
 // Slide-in cards
+const PICS = {
+  pp: [['assets/permitpike/s01.jpg', 'PermitPike: the fast lane for Boston’s electrical permits'],
+    ['assets/permitpike/s02.jpg', 'Waiting on a permit: one Jamaica Plain home trading gas heat for a heat pump'],
+    ['assets/permitpike/s03.jpg', 'The Boston bottleneck: 35 days to a first review, 105 or more with returns'],
+    ['assets/permitpike/s04.jpg', '70,000 small Boston homes need to electrify, each checked by hand today'],
+    ['assets/permitpike/s05.jpg', 'How it works: rank, read, recommend, and a person decides'],
+    ['assets/permitpike/s06.jpg', 'A LightGBM model trained on 477,776 Boston permits flags files likely to stall'],
+    ['assets/permitpike/s07.jpg', 'Gemini reads the file and the compliance server retrieves the sources'],
+    ['assets/permitpike/s08.jpg', 'Back to 28 Brookside Ave: flagged a minute after filing, with the fix attached'],
+    ['assets/permitpike/s09.jpg', 'The applicant side: property map, rebate programs, public tracking'],
+    ['assets/permitpike/s10.jpg', 'Tools for the reviewer: load calculation, utility upgrade flag, example library'],
+    ['assets/permitpike/s11.jpg', 'Same-week decisions for complete applications, starting with a Boston pilot'],
+    ['assets/permitpike/s12.jpg', 'Sources for every figure in the deck'],
+    ['assets/permitpike/s13.jpg', 'Thank you']],
+  buds: [['assets/buds-home.jpg', 'The home page: no tryouts, no fees, and when practice meets', 'The home page'], ['assets/buds-login.jpg', 'The member login page, with BU email and password, password reset, and a link to request an account', 'Member login']]
+};
+// work: a list of projects, each opening its own case study with a picture viewer
+let reading = null, slide = 0;
+function draw() {
+  if (!reading) return;
+  const v = document.querySelector(`[data-viewer="${reading}"]`), P = PICS[reading], word = reading === 'pp' ? 'Slide' : 'Screenshot';
+  const img = v.querySelector('img'); img.src = P[slide][0]; img.alt = `${word} ${slide + 1} of ${P.length}: ${P[slide][1]}`;
+  v.querySelector('output').textContent = `${slide + 1} / ${P.length}`;
+  v.querySelector('.prev').disabled = slide === 0; v.querySelector('.next').disabled = slide === P.length - 1;
+  const cap = v.querySelector('.cap'); if (cap) cap.textContent = P[slide][2] || '';
+}
+function study(id) {
+  reading = id; slide = 0;
+  $('worklist').hidden = !!id;
+  all('.study').forEach((s) => { s.hidden = s.id !== 'study-' + id; });
+  draw();
+  $('work').scrollTop = 0; $('work').focus({ preventScroll: true });
+}
+function turn(d) { if (!reading) return; slide = Math.max(0, Math.min(PICS[reading].length - 1, slide + d)); draw(); }
+all('.proj').forEach((b) => { b.onclick = () => study(b.dataset.study); });
+all('.back').forEach((b) => { b.onclick = () => study(null); });
+all('.viewer').forEach((v) => { v.querySelector('.prev').onclick = () => turn(-1); v.querySelector('.next').onclick = () => turn(1); });
+// Load the first slides ahead so the viewer feels instant
+addEventListener('load', () => { [PICS.pp[1][0], PICS.buds[1][0]].forEach((u) => { new Image().src = u; }); });
+
 const tabs = all('.tab');
 function show(id, tab) {
   clearTimeout(closer); site.classList.remove('closing');
@@ -349,6 +458,7 @@ function show(id, tab) {
   open = id; opener = tab;
   tabs.forEach((t) => t.setAttribute('aria-expanded', t === tab));
   if (id === 'lately') fold(items[0], true);
+  if (id === 'work') study(null);
   pick(0);
   scrim.hidden = $('close').hidden = false;
   site.classList.add('away'); main.inert = true; play();
@@ -366,7 +476,11 @@ function close() {
 }
 tabs.forEach((t) => { t.onclick = () => (t.dataset.open === open ? close() : show(t.dataset.open, t)); });
 $('close').onclick = scrim.onclick = close;
-addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { if (open === 'work' && reading) study(null); else close(); }
+  else if (open === 'work' && reading && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) turn(e.key === 'ArrowRight' ? 1 : -1);
+});
+$('seework').onclick = () => show('work', tabs[0]);
 
 // lately: one story open at a time
 const items = all('.item');
